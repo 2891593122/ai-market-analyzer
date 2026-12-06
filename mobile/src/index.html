@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<title>AI 行情分析</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <header id="topbar">
+    <span class="title">AI 行情分析</span>
+    <span id="badge" class="badge">v1.0</span>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ 分析页 ============ -->
+    <section id="tab-analyze" class="tab active">
+      <div class="card">
+        <div class="row">
+          <label>交易对</label>
+          <select id="symbol">
+            <option>BTCUSDT</option>
+            <option>ETHUSDT</option>
+            <option>SOLUSDT</option>
+            <option>BNBUSDT</option>
+            <option>XRPUSDT</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>周期</label>
+          <select id="interval">
+            <option>15m</option>
+            <option>30m</option>
+            <option>1h</option>
+            <option>2h</option>
+            <option>4h</option>
+            <option>1d</option>
+          </select>
+        </div>
+        <button id="btn-analyze" class="primary">开始分析</button>
+        <div id="status" class="status"></div>
+      </div>
+
+      <div id="result" class="card result hidden"></div>
+    </section>
+
+    <!-- ============ 追踪页 ============ -->
+    <section id="tab-track" class="tab">
+      <div class="card">
+        <div class="row-btns">
+          <button id="btn-resolve" class="primary small">结算已到期</button>
+          <button id="btn-refresh" class="small">刷新</button>
+        </div>
+        <div id="track-summary" class="summary">还没有记录。去「分析」页跑几次，会自动记下来。</div>
+      </div>
+      <div id="track-list" class="card list"></div>
+    </section>
+
+    <!-- ============ 设置页 ============ -->
+    <section id="tab-settings" class="tab">
+      <div class="card">
+        <div class="field">
+          <label for="api-key">DeepSeek API Key</label>
+          <input id="api-key" type="password" placeholder="sk-..." autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="horizon">预测跨度（根 K 线）</label>
+          <input id="horizon" type="number" min="1" max="48" value="4">
+        </div>
+        <div class="field">
+          <label for="leverage">模拟杠杆（x）</label>
+          <input id="leverage" type="number" min="1" max="125" value="3">
+        </div>
+        <div class="field switch-row">
+          <label for="web-search">启用联网搜索</label>
+          <input id="web-search" type="checkbox" checked>
+        </div>
+        <div class="field switch-row">
+          <label for="tracking">分析后自动记录追踪</label>
+          <input id="tracking" type="checkbox" checked>
+        </div>
+        <button id="btn-save" class="primary">保存设置</button>
+        <div id="settings-msg" class="status"></div>
+      </div>
+
+      <div class="card hint-card">
+        <p><b>手机需要能访问 Binance。</b>如果拉不到行情，请开启你手机上的 VPN。</p>
+        <p>DeepSeek 接口国内可直连。</p>
+        <p>一次分析约 2.5 万 tokens，几分钱。</p>
+      </div>
+    </section>
+
+  </main>
+
+  <nav id="tabbar">
+    <button data-tab="analyze" class="active">
+      <span class="ico">📈</span><span>分析</span>
+    </button>
+    <button data-tab="track">
+      <span class="ico">📋</span><span>追踪</span>
+    </button>
+    <button data-tab="settings">
+      <span class="ico">⚙️</span><span>设置</span>
+    </button>
+  </nav>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>

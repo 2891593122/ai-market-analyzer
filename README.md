@@ -2,6 +2,8 @@
 
 读取 Binance USDT 本位合约的 K 线，计算技术指标，交给 DeepSeek 联网搜索新闻后判断方向。
 
+> 📱 除桌面版外，项目还提供 **Android 手机版**（`mobile/` 目录），功能一致，见文末「十二、手机版」。
+
 内置三种验证方式：
 
 1. **单次分析** — 现在它怎么看
@@ -247,3 +249,16 @@ exe 路径太长，移到桌面根目录或 `D:\`。
 cd ai_trader
 py -3.13 -m PyInstaller --noconfirm --onefile --windowed --clean --name "AI行情分析工具" main.py
 ```
+
+---
+
+## 十二、手机版（Android）
+
+`mobile/` 目录提供 Android 手机版：极简 WebView 壳（`classes.dex` 仅 2.4 KB）+ 纯前端，功能与桌面版一致。
+
+- **安装包**：`mobile/ai-market-analyzer-mobile.apk`
+- **前端源码**：`mobile/src/`（`index.html` / `app.js` / `style.css`）
+- **API Key**：由用户在 App 设置页填写，仅存手机本地 `localStorage`，无内置密钥
+- **网络**：手机需能访问 Binance（开 VPN）；DeepSeek 接口国内可直连
+
+详细说明与重新打包方法见 [mobile/README.md](mobile/README.md)。
