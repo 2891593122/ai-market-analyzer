@@ -1,0 +1,13 @@
+{
+  "deepseek_api_key": "",
+  "deepseek_base_url": "https://api.deepseek.com",
+  "deepseek_model": "deepseek-flash",
+  "proxy": "http://127.0.0.1:7897",
+  "symbol": "ETHUSDT",
+  "interval": "1h",
+  "kline_limit": 200,
+  "prompt_klines": 60,
+  "max_tokens": 6000,
+  "timeout_seconds": 180,
+  "enable_web_search": true
+}
